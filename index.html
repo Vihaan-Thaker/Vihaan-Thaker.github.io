@@ -100,6 +100,37 @@ margin-bottom:14px;
 line-height:1.5;
 }
 
+.section h2{
+margin-bottom:12px;
+}
+
+.section p{
+line-height:1.5;
+}
+
+.item-title{
+font-weight:bold;
+}
+
+.pub{
+margin-bottom:18px;
+line-height:1.5;
+}
+
+.pub-title{
+font-weight:bold;
+}
+
+.pub-venue{
+color:#666;
+font-style:italic;
+}
+
+.pub a{
+color:#0073e6;
+text-decoration:none;
+}
+
 </style>
 
 </head>
@@ -137,12 +168,34 @@ line-height:1.5;
 
 <div class="section">
 
-<p class="section-title">A few things about me:</p>
+<h2>About</h2>
+
+<p>
+I'm a third-year undergraduate at the Indian Institute of Technology Bombay, majoring in Mechanical Engineering and minoring in AI &amp; Data Science and in Mathematics. I currently do research with <a href="https://apd10.github.io/">Prof. Aditya Desai</a> on context extension for Large Language Models. Before that, I interned at <a href="https://nantech.solutions/">Nantech Solutions</a>, integrating AI into accounting software, and at <a href="https://www.minds.iitb.ac.in/">C-MInDS, IIT Bombay</a>, on a payment fraud project. My main interests are in Machine Learning Systems and making them more efficient, along with the mathematical side of the architectures behind them.
+</p>
+
+<p>
+Outside of academics, I'm a huge FC Barcelona fan, and spend a lot of my free time watching football. I also enjoy listening to music, particularly classical and instrumental.
+</p>
+
+</div>
+
+<div class="section">
+
+<h2>Research</h2>
+
+<p>
+My research interests lie in Machine Learning Systems, with a focus on making large models cheaper and faster to run without giving up the quality of their outputs. I am particularly interested in where the mathematics of model architectures, such as attention, meets the realities of hardware and compute, and in turning that understanding into efficient algorithms. As part of this, I worked on PickPack, a training-free method that extends the context window of language models to millions of tokens.
+</p>
 
 <ul>
-<li>I'm a third-year undergraduate student at Indian Institute of Technology Bombay, studying Mechanical Engineering. I am also pursuing a minor in AI & Data Science, and another one in Mathematics.</li>
-<li> I have previously interned at <a href="https://nantech.solutions/">Nantech Solutions</a>, working to integrate AI technologies into accounting software and at <a href="https://www.minds.iitb.ac.in/">C-MInDS, IIT Bombay</a>, working on a Payment Fraud project.</li>
-<li> I am also doing research with <a href="https://apd10.github.io/">Prof. Aditya Desai</a>, on the topic of context extension of Large Language Models.</li>
+<li><span class="item-title">Training-Free Context Extension of LLMs</span><br>
+Language models are trained on fixed context windows, and running them on longer inputs without retraining is hard for two reasons: attention becomes unreliable at positions the model has never seen, and its quadratic cost grows quickly with length. In PickPack, we address both within a single attention pass, extending models to millions of tokens without any training. It re-positions query–key pairs into the range of relative positions the model was trained on, and uses sparsity to skip key blocks that contribute little to attention.
+</li>
+
+<li><span class="item-title">Efficiency in Reinforcement Learning</span><br>
+I am currently also exploring reinforcement learning, particularly how it is used to train and improve language models. I am interested in whether ideas from sparsity and efficient inference can make the most expensive parts of this process cheaper, such as generating rollouts.
+</li>
 </ul>
 
 </div>
@@ -150,13 +203,14 @@ line-height:1.5;
 
 <div class="section">
 
-<p class="section-title">Some of my obsessions:</p>
+<h2>Publications</h2>
 
-<ul>
-<li> I am heavily interested in Applied Mathematics, and its intersection with Machine Learning. Through courses I am currently exploring the vast fields of Probabilty / Calculus / Optimization, and how they are beautifully used in Machine Learning / Engineering / other domains</li>
-<li> I also like to watch Football (/soccer) in my free time, and I am *HUGE* fan of FC Barcelona (Visca Barca Visca Catalunya)</li>
-<li> I also like to indulge into music, particularly classical / instrumental</li>
-</ul>
+<div class="pub">
+<span class="pub-title">PickPack: Scaling Context Extension to Millions of Tokens with Sparse Attention</span><br>
+Kumar Krishna Agrawal, <b>Vihaan Thaker</b>, Keshaw Ranjan, Prithvi Dixit, Aditya Desai<br>
+<span class="pub-venue">arXiv preprint · December 2026</span><br>
+<a href="https://arxiv.org/abs/2612.01902">arXiv</a>
+</div>
 
 </div>
 
