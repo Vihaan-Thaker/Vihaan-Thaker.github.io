@@ -153,107 +153,63 @@ IIT Bombay
 
 <h1>Projects</h1>
 
-<!-- Research Experience -->
-<div class="section">
-<h2>Research Experience</h2>
-
-<h3>Long-Context Sparse Attention</h3>
-<p style="color:#666; margin-top:-5px;"><em>SURP: Prof. Aditya Desai | IIT Bombay | May '26 - Present</em></p>
-<ul>
-<li>Built a custom Triton GPU kernel for training-free long-context sparse attention on Llama2-7B, combining per-head threshold-based token selection with RoPE Position-Interpolation repositioning inside context window.</li>
-<li>Integrated the selection into Flash Attention via a shared-tile voting scheme, with adaptive top-k% budgeting.</li>
-<li>Extended the kernel with a KV-cached decode path deployable inside HuggingFace for auto-regressive decoding.</li>
-</ul>
-
-<h3>Interpreting Two-Hop Reasoning in LLMs</h3>
-<p style="color:#666; margin-top:-5px;"><em>SURP: Prof. Debabrata Maiti | IIT Bombay | May '26 - Present</em></p>
-<ul>
-<li>Investigated Mechanistic Interpretability of two-hop factual recall in Llama3-8B, studying the representation of intermediate bridge entities and whether failed two-hop compositions can be fixed through activation back-patching.</li>
-<li>Built an interpretability pipeline on an HPC cluster, for Logit-Lens, Patchscopes & back-patching experiments.</li>
-<li>Analyzed bridge-entity representations using PCA & t-SNE, and layer-wise probing to study reasoning failures.</li>
-</ul>
-</div>
-
 <!-- Key Projects -->
 <div class="section">
 <h2>Key Projects</h2>
 
+
+
+<h3>Interpreting Two-Hop Reasoning in LLMs</h3>
+<p style="color:#666; margin-top:-5px;"><em>SURP: Prof. Debabrata Maiti | IIT Bombay | May '26 - Aug '26</em></p>
+<p>Studied how Llama3-8B performs two-hop factual recall through mechanistic interpretability, focusing on how the intermediate bridge entity is represented and whether failed compositions can be repaired by activation back-patching. Built a pipeline on an HPC cluster for Logit-Lens, Patchscopes and back-patching experiments, and analyzed bridge-entity representations using PCA, t-SNE and layer-wise probing.</p>
+
 <h3>Single Image Super-Resolution via Residual CNNs</h3>
 <p style="color:#666; margin-top:-5px;"><em>Course Project: ME228 | IIT Bombay | Jan '26 - Apr '26</em></p>
-<ul>
-<li>Engineered an end-to-end deep learning pipeline for Single Image Super Resolution (SISR), an ill-posed computer vision problem to reconstruct sharp high-resolution images from a single low-resolution input via learned patterns.</li>
-<li>Built a residual CNN with 32 skip-connection blocks, training on Sen2Venus & DIV2K dataset using L1 loss.</li>
-<li>Achieved 34.84 dB PSNR and 0.94 SSIM at ×2 upscaling, outperforming the bicubic baseline by +3.6 dB PSNR.</li>
-</ul>
+<p>Built a deep learning pipeline for single image super-resolution, reconstructing a high-resolution image from a single low-resolution input with a residual CNN of 32 skip-connection blocks trained on Sen2Venus and DIV2K. The model reached 34.84 dB PSNR and 0.94 SSIM at ×2 upscaling, 3.6 dB PSNR above the bicubic baseline.</p>
 
 <h3>Wildlife Detection using Classical Computer Vision</h3>
 <p style="color:#666; margin-top:-5px;"><em>Course Project: DS203 | IIT Bombay | Aug '25 - Nov '25</em></p>
-<ul>
-<li>Built an image-based wildlife detection model using a classical ML pipeline (no neural networks) that resizes the input images, partitions them into 64 grid cells, and predicts wildlife presence at the grid level across the image.</li>
-<li>Adopted features like LAB histograms, GLCM & CLBP for texture, HOG for shape, and Canny edge detection.</li>
-<li>Employed Active Learning to iteratively train the classifier, achieving best F1 score of 0.78 with XGBoost model.</li>
-</ul>
+<p>Built a wildlife detection model without neural networks, splitting each image into 64 grid cells and classifying each cell using colour (LAB histograms), texture (GLCM, CLBP), shape (HOG) and Canny edge features. Trained the classifier iteratively with active learning, with XGBoost reaching a best F1 score of 0.78.</p>
+
+<h3>Knowledge Distillation of SAM for Cross-Modality Kidney Segmentation</h3>
+<p style="color:#666; margin-top:-5px;"><em>Course Project: IE643 | IIT Bombay | Aug '26 - Nov '26</em></p>
+<p>Compared off-the-shelf SAM, LoRA fine-tuned SAM, a U-Net trained from scratch and a distilled U-Net for CT and MRI kidney segmentation over 13,145 kidney instances from 3 datasets, with fine-tuning raising in-domain Dice from 0.90 to 0.96. Distilled the fine-tuned SAM into a prompt-free 8.4M-parameter U-Net (11× smaller, ~10 ms per slice), gaining +0.031 and +0.081 Dice on unseen MRI and CT.</p>
 
 <h3>Sparse Identification of Duffing Oscillator Dynamics</h3>
 <p style="color:#666; margin-top:-5px;"><em>Self Project | Jan '26 - Mar '26</em></p>
-<ul>
-<li>Implemented Sparse Identification of Nonlinear Dynamics (SINDy) with the STLSQ optimizer to recover governing equations of unforced & forced damped Duffing oscillators, along with theoretical analysis of nonlinear dynamics.</li>
-<li>Validated the models using holdout MSE and visualized periodic & chaotic behavior through Poincaré sections.</li>
-</ul>
+<p>Used Sparse Identification of Nonlinear Dynamics (SINDy) with the STLSQ optimizer to recover the governing equations of unforced and forced damped Duffing oscillators, alongside a theoretical analysis of their nonlinear dynamics. Validated the recovered models with holdout MSE and visualized periodic and chaotic behaviour through Poincaré sections.</p>
 
-<h3>Modeling and Simulation of Ackermann Steering</h3>
-<p style="color:#666; margin-top:-5px;"><em>Course Project: ME444 | IIT Bombay | Jan '26 - Apr '26</em></p>
-<ul>
-<li>Modeled the Ackermann steering mechanism, turning inner & outer wheels at distinct angles for smooth, scrub-free cornering, in MSC ADAMS using rigid links and revolute joints with a progressive 0°–15° steering input.</li>
-<li>Validated simulated with theoretical Ackermann angles, capturing a 67% turning-radius drop, from 5°–15° input.</li>
-</ul>
-
-<h3>Options Pricing Models and their accuracy</h3>
-<p style="color:#666; margin-top:-5px;"><em>FinSearch 2025 | Finance Club, IIT Bombay | Jun '25 - Jul '25</em></p>
-<ul>
-<li>Investigated essential Options Pricing models, like Black Scholes & Monte Carlo Simulations, to compute the theoretical fair price of Nifty 50 call options, and studied the usage of greeks like delta, theta, gamma and vega.</li>
-<li>Achieved a 15.2% average prediction error for theoretical option prices across different strike prices and expiry dates.</li>
-</ul>
-</div>
-
-<!-- Other Projects -->
-<div class="section">
-<h2>Other Projects</h2>
-
-<h3>Custom Drone Controller</h3>
-<p style="color:#666; margin-top:-5px;"><em>Course Project: MS101 | IIT Bombay | Aug '24 - Nov '24</em></p>
-<ul>
-<li>Developed a customized drone controller by designing the internal circuit, programming the ESP32 microcontroller, and enabling wireless communication for user inputs, drone control and efficient real-time command execution.</li>
-<li>Designed and 3D printed the controller in AutoDesk Fusion 360, while creating and validating PCB with EasyEDA.</li>
-</ul>
-
-<h3>Retrieval-Augmented Generation System for Linear Algebra Notes</h3>
-<p style="color:#666; margin-top:-5px;"><em>Self Project | Jan '26 - Feb '26</em></p>
-<ul>
-<li>Constructed an end-to-end RAG pipeline over Calculus & Linear Algebra notes, combining math-aware PDF extraction and metadata-tagged chunking with hybrid semantic (FAISS) & lexical retrieval plus a re-ranking stage.</li>
-<li>Deployed the system on a local web app to serve citation-backed answers powered by a locally-hosted Qwen model.</li>
-</ul>
+<h3>Custom-Fit Auxetic Helmet from a Smartphone Head Scan</h3>
+<p style="color:#666; margin-top:-5px;"><em>Course Project: ME323 | IIT Bombay | Aug '26 - Nov '26</em></p>
+<p>Designed a custom-fit helmet from a smartphone head scan, reconstructing the head with Structure-from-Motion (pycolmap) and a spherical-harmonic surface fit reproducible to 1.8 mm. Extended a C++ signed distance field generator to fill the head-to-shell gap with an auxetic re-entrant honeycomb (modeled Poisson's ratio −0.87), and 3D-printed a scaled TPU prototype.</p>
 
 <h3>Sequence Modeling for Music Generation</h3>
 <p style="color:#666; margin-top:-5px;"><em>Self Project | Feb '26 - Mar '26</em></p>
-<ul>
-<li>Built an end-to-end PyTorch pipeline for character-level music generation, implementing dataset preprocessing, sequence vectorization, custom batching, and an LSTM-based recurrent neural network for next-character prediction.</li>
-<li>Learned sequential musical patterns using Backpropagation Through Time (BPTT) to generate novel compositions.</li>
-</ul>
+<p>Built a PyTorch pipeline for character-level music generation, covering dataset preprocessing, sequence vectorization, custom batching and an LSTM that predicts the next character. Trained it with backpropagation through time to learn sequential musical patterns and generate new compositions.</p>
 
 <h3>Chess Engine with AI Opponent</h3>
 <p style="color:#666; margin-top:-5px;"><em>Self Project | May '26 - Jun '26</em></p>
-<ul>
-<li>Constructed a chess engine from scratch in Python, implementing legal-moves generation for all pieces with special rules like castling, en passant, and pawn promotion, alongside check, checkmate, and stalemate detection.</li>
-<li>Powered the AI opponent via minimax search with alpha-beta pruning and a hand-crafted positional evaluation.</li>
-</ul>
+<p>Wrote a chess engine from scratch in Python, with legal move generation for every piece, special rules like castling, en passant and pawn promotion, and check, checkmate and stalemate detection. The AI opponent uses minimax search with alpha-beta pruning and a hand-crafted positional evaluation.</p>
+
+<h3>Retrieval-Augmented Generation System for Linear Algebra Notes</h3>
+<p style="color:#666; margin-top:-5px;"><em>Self Project | Jan '26 - Feb '26</em></p>
+<p>Built a RAG pipeline over my Calculus and Linear Algebra notes, with math-aware PDF extraction, metadata-tagged chunking, hybrid semantic (FAISS) and lexical retrieval, and a re-ranking stage. Served it through a local web app that gives citation-backed answers using a locally hosted Qwen model.</p>
+
+<h3>Modeling and Simulation of Ackermann Steering</h3>
+<p style="color:#666; margin-top:-5px;"><em>Course Project: ME444 | IIT Bombay | Jan '26 - Apr '26</em></p>
+<p>Modeled an Ackermann steering mechanism in MSC ADAMS with rigid links and revolute joints, which turns the inner and outer wheels at different angles for smooth, scrub-free cornering. Validated the simulated wheel angles against theory under a progressive 0°–15° steering input, capturing a 67% drop in turning radius from 5° to 15°.</p>
+
+<h3>Options Pricing Models and their Accuracy</h3>
+<p style="color:#666; margin-top:-5px;"><em>FinSearch 2025 | Finance Club, IIT Bombay | Jun '25 - Jul '25</em></p>
+<p>Studied option pricing models, Black–Scholes and Monte Carlo simulation, to compute the theoretical fair price of Nifty 50 call options, along with the use of Greeks such as delta, theta, gamma and vega. The models reached a 15.2% average prediction error across different strike prices and expiry dates.</p>
+
+<h3>Custom Drone Controller</h3>
+<p style="color:#666; margin-top:-5px;"><em>Course Project: MS101 | IIT Bombay | Aug '24 - Nov '24</em></p>
+<p>Developed a custom drone controller, designing its internal circuit and programming an ESP32 microcontroller to send user inputs wirelessly to the drone in real time. Designed and 3D-printed the controller body in Autodesk Fusion 360, and designed and validated its PCB in EasyEDA.</p>
 
 <h3>Value-at-Risk Estimation and Backtesting</h3>
 <p style="color:#666; margin-top:-5px;"><em>Self Project | Feb '26 - Mar '26</em></p>
-<ul>
-<li>Built an interactive Python Value-at-Risk (VaR) dashboard estimating 99%-confidence risk for NIFTY50 stocks through Historical, Parametric, Monte Carlo, and GARCH models fitted via Maximum Likelihood Estimation.</li>
-<li>Trained on 2021–24 and tested on 2025 data, with averaged ~1.2% breaches confirming accurate tail-risk capture.</li>
-</ul>
+<p>Built an interactive Value-at-Risk dashboard estimating 99%-confidence risk for NIFTY 50 stocks with Historical, Parametric, Monte Carlo and GARCH models, fitted by maximum likelihood estimation. Trained on 2021–24 data and tested on 2025, with an average breach rate of about 1.2%, close to the expected 1%.</p>
 </div>
 
 </div>
