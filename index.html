@@ -6,8 +6,13 @@
 
 <style>
 
+html{
+scroll-behavior:smooth;
+}
+
 body{
 font-family: Arial, Helvetica, sans-serif;
+font-size:15px;
 margin:0;
 background:#f5f5f5;
 }
@@ -18,7 +23,7 @@ padding:15px 40px;
 border-bottom:1px solid #ddd;
 display:flex;
 gap:30px;
-font-size:18px;
+font-size:16px;
 }
 
 .navbar a{
@@ -77,7 +82,11 @@ box-shadow:0 2px 6px rgba(0,0,0,0.05);
 
 h1{
 margin-top:0;
-font-size:42px;
+font-size:32px;
+}
+
+h2{
+font-size:20px;
 }
 
 .section{
@@ -131,6 +140,67 @@ color:#0073e6;
 text-decoration:none;
 }
 
+.sidebar-inner{
+position:sticky;
+top:20px;
+}
+
+.side-nav{
+margin-top:20px;
+padding-top:16px;
+border-top:1px solid #eee;
+}
+
+.side-nav > a,
+.side-nav summary{
+display:block;
+padding:6px 0;
+color:#333;
+text-decoration:none;
+font-weight:bold;
+cursor:pointer;
+}
+
+.side-nav > a:hover,
+.side-nav summary:hover{
+color:#0073e6;
+}
+
+.side-nav summary{
+list-style:none;
+}
+
+.side-nav summary::-webkit-details-marker{
+display:none;
+}
+
+.side-nav summary::after{
+content:"▸";
+margin-left:6px;
+font-size:12px;
+color:#888;
+}
+
+.side-nav details[open] summary::after{
+content:"▾";
+}
+
+.side-nav details a{
+display:block;
+padding:4px 0 4px 14px;
+color:#0073e6;
+text-decoration:none;
+font-size:14px;
+}
+
+.side-nav details a:hover{
+text-decoration:underline;
+}
+
+.section{
+scroll-margin-top:20px;
+}
+
 </style>
 
 </head>
@@ -147,6 +217,8 @@ text-decoration:none;
 
 <div class="sidebar">
 
+<div class="sidebar-inner">
+
 <img src="profile.jpg" class="profile-img">
 
 <div class="links">
@@ -156,6 +228,19 @@ text-decoration:none;
 <a href="mailto:vihaan@iitb.ac.in">Email</a>
 <a href="https://github.com/Vihaan-Thaker">Github</a>
 <a href="https://www.linkedin.com/in/vihaan-thaker-501382320?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app">LinkedIn</a>
+
+</div>
+
+<div class="side-nav">
+<a href="#publications">Publications</a>
+<details>
+<summary>Notes</summary>
+<a href="sem1.html">Semester 1 (Autumn' 24)</a>
+<a href="sem2.html">Semester 2 (Spring' 25)</a>
+<a href="sem3.html">Semester 3 (Autumn' 25)</a>
+<a href="sem4.html">Semester 4 (Spring' 26)</a>
+</details>
+</div>
 
 </div>
 
@@ -201,7 +286,7 @@ I am currently also exploring reinforcement learning, particularly how it is use
 </div>
 
 
-<div class="section">
+<div class="section" id="publications">
 
 <h2>Publications</h2>
 
@@ -215,22 +300,6 @@ Kumar Krishna Agrawal, <b>Vihaan Thaker</b>, Keshaw Ranjan, Prithvi Dixit, Adity
 </div>
 
 
-<div class="section">
-
-<h2>Notes</h2>
-
-<p>
-Here are my course notes from IIT Bombay.
-</p>
-
-<p>
-<a href="sem1.html">Semester 1 (Autumn' 24) Resources</a><br>
-<a href="sem2.html">Semester 2 (Spring' 25) Resources</a><br>
-<a href="sem3.html">Semester 3 (Autumn' 25) Resources</a><br>
-<a href="sem4.html">Semester 4 (Spring' 26) Resources</a>
-</p>
-
-</div>
 
 </div>
 </div>
