@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1 - Vihaan Thaker</title>
+
+<style>
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+font-size:15px;
+margin:0;
+background:#f5f5f5;
+}
+
+.navbar{
+background:white;
+padding:15px 40px;
+border-bottom:1px solid #ddd;
+display:flex;
+gap:30px;
+font-size:16px;
+}
+
+.navbar a{
+text-decoration:none;
+color:#333;
+}
+
+.content{
+max-width:760px;
+margin:40px auto;
+background:white;
+padding:30px;
+border-radius:8px;
+box-shadow:0 2px 6px rgba(0,0,0,0.05);
+line-height:1.6;
+}
+
+.back{
+color:#2f6fad;
+text-decoration:none;
+font-size:14px;
+}
+
+.back:hover{
+text-decoration:underline;
+}
+
+h1{
+margin:16px 0 4px;
+font-size:32px;
+}
+
+h2{
+font-size:20px;
+margin-top:28px;
+}
+
+.post-date{
+color:#777;
+font-size:14px;
+}
+
+.paper{
+padding:14px 0;
+border-bottom:1px solid #eee;
+}
+
+.paper:last-child{
+border-bottom:none;
+}
+
+.paper-title{
+font-weight:bold;
+font-size:16px;
+}
+
+.paper-authors{
+color:#555;
+}
+
+.paper a{
+color:#2f6fad;
+text-decoration:none;
+}
+
+.paper a:hover{
+text-decoration:underline;
+}
+
+figure{
+margin:20px 0;
+text-align:center;
+}
+
+figure img{
+max-width:100%;
+height:auto;
+}
+
+figure img.fig-narrow{
+max-width:380px;
+width:100%;
+}
+
+figcaption{
+margin-top:8px;
+color:#777;
+font-size:13px;
+font-style:italic;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+<a href="index.html">Home</a>
+<a href="CV.html">CV</a>
+<a href="Projects.html">Projects</a>
+<a href="writing.html">Writing</a>
+</div>
+
+<div class="content">
+
+<a class="back" href="writing.html">← All writing</a>
+
+<!-- Write your title after "Week 1:" (keep it the same as on writing.html) -->
+<h1>Week 1: Pilot</h1>
+<div class="post-date">2026-12-15</div>
+
+<!-- Optional intro: a few lines about this week. -->
+<p>
+This is the first week of (what I hope to be) a long journey, and hence I wanted to start with a foundational set of papers ranging from Looped Transformers to Attention Residuals, and more!
+</p>
+
+<h2>Papers I read this week</h2>
+
+<!--
+  To add a paper, copy this block, paste it just above the line that says
+  "END OF PAPERS", and remove the comment markers around it.
+
+<div class="paper">
+<div class="paper-title">Paper title</div>
+<div class="paper-authors">Author One, Author Two, Author Three</div>
+<a href="https://arxiv.org/abs/XXXX.XXXXX">arXiv</a>
+<p>
+What the paper does, what I found interesting, and open questions.
+</p>
+</div>
+
+-->
+
+<div class="paper">
+<div class="paper-title">1. Universal Transformers</div>
+<a href="https://arxiv.org/abs/1807.03819">arXiv</a>
+<p>
+<b>What the paper does:</b> The paper introduces the idea of looping over a set of transformer layers multiple times, (and obviously) adjusting the number of other layers such that the total compute still remains the same. The main idea is to re-use the same weight matrices of a set of layers multiple times, so that the model gets the depth of a deep network with the parameter count of a much shallower one. This makes the Transformer recurrent in depth instead of in time: each token's representation is refined step by step by the same block. On top of this, it uses Adaptive Computation Time (ACT), which lets each position decide how many steps it needs, so harder tokens can get more computation than easier ones.
+</p>
+<figure>
+<img src="images/universal-transformers-fig2.png" alt="The recurrent encoder and decoder blocks of the Universal Transformer, each looping for T steps">
+<figcaption>The recurrent encoder and decoder blocks of the Universal Transformer. Figure taken from the paper (Figure 2, Dehghani et al., 2018).</figcaption>
+</figure>
+<p>
+<b>What I found interesting:</b> It separates compute from parameters. Depth becomes something chosen at run time, even per token, rather than fixed when the model is built. The per-token halting is the part I find most interesting from an efficiency point of view, since in principle easy tokens could exit early and save compute. Looping also brings back some of the inductive bias of RNNs, which helps on algorithmic tasks like copying or reversing strings, where standard Transformers struggle to generalise to longer inputs.
+</p>
+</div>
+
+<div class="paper">
+<div class="paper-title">2. The Platonic Representation Hypothesis</div>
+<a href="https://arxiv.org/abs/2405.07987">arXiv</a>
+<p>
+<b>What the paper does:</b> The paper argues that the internal representations of different neural networks are converging, even when the models are trained on different data, with different objectives, and in different modalities such as images and text. They measure this as kernel alignment, ie, some form of similarity measure between the similarity structures that two models induce, using a mutual nearest-neighbour metric. They find that this alignment grows with both model scale and performance: stronger vision models agree more with each other, and stronger language models agree more with vision models on paired image&ndash;caption data. Their hypothesis is that all these models are approaching a shared statistical model of the underlying reality that generates the data, which they call the "platonic representation". To me, this suggests that strong models are capturing real structure in the world rather than picking up on spurious, model-specific patterns.
+</p>
+<figure>
+<img class="fig-narrow" src="images/platonic-representation-fig1.png" alt="A scene Z of a cone and a sphere, seen both as an image X and as a caption Y, each mapped by its own encoder to a representation">
+<figcaption>Images (X) and text (Y) are two views of the same underlying reality (Z), and models trained on either are conjectured to converge to a shared representation of Z. Figure taken from the paper (Figure 1, Huh et al., 2024).</figcaption>
+</figure>
+<p>
+<b>What I found interesting:</b> A language model that has never seen an image ends up organising concepts in a way that resembles a vision model. The paper's explanation is also neat: the more tasks a representation has to serve, the fewer representations can serve all of them, so as models become larger and more general, they are pushed towards the same solution. If this holds, it suggests that what models learn is less arbitrary than it looks, which could make it easier to transfer, stitch together, or distil representations between models.
+</p>
+<p>
+<b>Open questions:</b> The authors do not provide a clear scale of the similarity measure they introduce, which for me makes it difficult to interpret how much of the measured alignment reflects a deep shared representation, and how much comes from models being trained on overlapping internet data. Also, some information is specific to one modality (a caption can never fully describe an image), so how far can convergence actually go? Finally, from an efficiency perspective: if representations do converge, could harder queries be routed through the attention and MLP layers of a larger model while the remaining layers come from a smaller one, with the two representation spaces aligned closely enough for this hand-off to be seamless?
+</p>
+</div>
+
+<div class="paper">
+<div class="paper-title">3. Attention Residuals</div>
+<a href="https://arxiv.org/abs/2603.15031">arXiv</a>
+<p>
+<b>What the paper does:</b> The paper introduces this new framework called "Attention Residuals", where the hidden state after any layer, is now a weighted sum of previous updates (ie outputs of previous layers) and the token embedding, where the weights come from the attention dot product between a learned, layer-specific "pseudo-query" vector <i>w</i><sub><i>l</i></sub> and the RMS-normalised outputs of the earlier layers, which act as both keys and values, followed by a softmax over depth. A standard residual connection is the special case where every earlier output gets a fixed weight of 1. With PreNorm, this uniform sum makes the hidden state grow as O(<i>L</i>) with depth, so each new layer's contribution is progressively diluted: the hidden state barely changes from one deep layer to the next (a "representation collapse", as also noted in <a href="https://arxiv.org/abs/2409.19606">Hyper-Connections</a>). Although <i>w</i><sub><i>l</i></sub> is static, the weights &alpha;<sub><i>i</i>&rarr;<i>l</i></sub> are token-dependent, since the keys <i>k</i><sub><i>i</i></sub> = <i>f</i><sub><i>i</i></sub>(<i>h</i><sub><i>i</i></sub>) are computed per token. To make this practical at scale, the authors also propose Block AttnRes, which groups the layers into blocks (around 8 are enough) and attends only over block-level summaries, cutting memory and communication from O(<i>Ld</i>) to O(<i>Nd</i>). With this, the model matches a baseline trained with 1.25&times; more compute, keeps hidden-state magnitudes bounded and gradients more evenly spread across depth, and adds under 2% inference latency.
+</p>
+<figure>
+<img src="images/attention-residuals-fig1.png" alt="Three diagrams side by side: standard residuals, full attention residuals with a learned query w and weights alpha at every layer, and block attention residuals attending over block summaries">
+<figcaption>(a) Standard residuals add every layer output with a fixed weight of 1; (b) Full AttnRes lets each layer attend over all earlier outputs using a learned query <i>w</i>; (c) Block AttnRes attends only over block-level summaries. Figure taken from the paper (Figure 1, Kimi Team, 2026).</figcaption>
+</figure>
+<p>
+<b>What I found interesting:</b> The paper frames depth the way Transformers framed time. Residual connections squeeze every earlier layer into a single running state, much as RNNs do over a sequence, and AttnRes replaces this with attention over all earlier layers, just as attention replaced recurrence. In this view, standard residuals are a form of depth-wise linear attention and AttnRes is the softmax version. I also like the fact that, since the pseudo-query does not depend on the forward pass, the weights for a whole block of layers can be computed in parallel, which keeps the overhead small.
+</p>
+<p>
+<b>Open questions:</b> Since the query is fixed per layer, all token dependence enters through the keys. Making the query token-dependent as well would remove the parallelism that keeps the method cheap, so would the potential gains in accuracy or scaling from doing so be large enough to compensate for that extra cost? Also, the learned depth weights may show which layers each token barely uses, so could they guide per-token layer skipping or early exit, similar to the adaptive halting in Looped Transformers?
+</p>
+</div>
+
+<div class="paper">
+<div class="paper-title">4. DeepSeek Sparse Attention</div>
+<a href="https://arxiv.org/abs/2512.02556">arXiv</a>
+<p>
+<b>What the paper does:</b> The paper introduces a new sparse attention mechanism, where each query selects a set of individual key tokens, which are ranked high by a set of indexer heads which are shared across the layer (the "lightning indexer"). For a query token <i>t</i>, the indexer scores every preceding token <i>s</i> as <i>I</i><sub><i>t,s</i></sub> = &Sigma;<sub><i>j</i></sub> <i>w</i><sub><i>t,j</i></sub> &middot; ReLU(<i>q</i><sub><i>t,j</i></sub> &middot; <i>k</i><sub><i>s</i></sub>), using only a few heads, and the main attention is then computed only over the top-<i>k</i> tokens (<i>k</i> = 2048). This reduces the core attention cost from O(<i>L</i><sup>2</sup>) to O(<i>Lk</i>); the indexer itself is still O(<i>L</i><sup>2</sup>), but far cheaper than full attention. The indexer is trained with a KL-divergence loss to match the main model's attention distribution. Applied to DeepSeek-V3.1-Terminus through continued training, DSA keeps performance on par with the dense model on both short- and long-context tasks while making long-context inference substantially cheaper.
+</p>
+<p>
+<b>What I found interesting:</b> The sparsity pattern is learned rather than hand-designed: the indexer is simply distilled from the model's own dense attention, so it learns to predict where full attention would have gone. It is also a retrofit, since an existing dense model was converted to sparse attention with under 1T tokens of continued training. Selecting individual tokens rather than contiguous blocks is usually harder to make fast on GPUs, and sharing one selection across all query heads (DSA is built on the MQA mode of MLA) is what keeps the gather efficient.
+</p>
+</div>
+
+<div class="paper">
+<div class="paper-title">5. DySCO</div>
+<a href="https://arxiv.org/abs/2602.22175">arXiv</a>
+<p>
+<b>What the paper does:</b> The paper tries to improve recall in long-context reasoning through attention scaling, ie, by up-weighting the "important" tokens in the context. These tokens are identified by Retrieval Heads, a set of attention heads which have been found to specialize in long-context retrieval. It again hints towards the fact that not all tokens are "important" for next-token prediction, but instead of evicting the "un-important" tokens, they reduce the relative effect of these tokens by adding a log &beta; term to the pre-softmax logits of the important ones. This is a training-free method which tends to improve performance on reasoning benchmarks, though we still need to calibrate &beta; to get the maximum performance benefit. Also, to identify which tokens are important, they need an extra forward pass at every decoding step, up to the layers where the retrieval heads sit. This is unfavourable, since it increases decode latency, which might end up being a problem for long decoding tasks.
+</p>
+<figure>
+<img src="images/dysco-fig2.png" alt="The three stages of a DySCO decoding step: aggregating retrieval-head attention in a partial forward pass, selecting the top tokens, and rescaling attention to them in all heads">
+<figcaption>Each decoding step of DySCO: (1) a partial forward pass aggregates the attention of the retrieval heads over the context; (2) the top tokens are selected from this aggregate; (3) attention to the selected tokens is scaled up in all heads, and the forward pass continues. Figure taken from the paper (Figure 2, Ye et al., 2026).</figcaption>
+</figure>
+<p>
+<b>What I found interesting:</b> The failure it targets is not retrieval but dilution: the retrieval heads still find the right information, and the rest of the model simply stops paying enough attention to it as the context grows. The fix is correspondingly simple, a log &beta; bias on a dynamically chosen set of tokens, and it works on off-the-shelf models with retrieval heads detected on a different task (Natural Questions). It is also closely related to the selection step in sparse attention methods like DSA above: both use a cheap signal to decide which tokens matter at each step, but DySCO uses it to boost the selected tokens rather than to drop the rest.
+</p>
+<p>
+<b>Open questions:</b> The extra partial forward pass adds about 60% compute to each decoding step. This is small for long-input, short-output tasks, but for reasoning models that generate thousands of tokens, decoding dominates the cost. Since the relevance scores are already smoothed with momentum and change slowly, could they be taken from the previous step's full forward pass instead, removing the extra pass entirely? Finally, &beta; is a single constant shared by every head and layer, so would a per-layer or per-head strength do better?
+</p>
+</div>
+
+<!-- END OF PAPERS -->
+
+</div>
+
+</body>
+</html>
